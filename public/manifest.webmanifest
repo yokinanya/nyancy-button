@@ -1,0 +1,19 @@
+{
+  "name": "猫猫冲按钮站",
+  "short_name": "按钮站",
+  "description": "一个轻量、好玩的中文声音按钮站",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#5f89a4",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
