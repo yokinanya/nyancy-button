@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Locale } from "./types";
+import type { Locale, Translation } from "./types";
 import type { LoopMode } from "./playback";
 
 const loopModes: LoopMode[] = ["off", "one", "category", "all"];
@@ -30,10 +30,12 @@ type PlayerState = {
   locale: Locale;
   loopMode: LoopMode;
   overlap: boolean;
+  pageTitle: Translation | null;
   volume: number;
   setLocale: (locale: Locale) => void;
   setLoopMode: (loopMode: LoopMode) => void;
   setOverlap: (overlap: boolean) => void;
+  setPageTitle: (pageTitle: Translation | null) => void;
   setVolume: (volume: number) => void;
 };
 
@@ -43,10 +45,12 @@ export const usePlayerStore = create<PlayerState>()(
       locale: "zh-CN",
       loopMode: "off",
       overlap: false,
+      pageTitle: null,
       volume: 0.8,
       setLocale: (locale) => set({ locale }),
       setLoopMode: (loopMode) => set({ loopMode }),
       setOverlap: (overlap) => set({ overlap }),
+      setPageTitle: (pageTitle) => set({ pageTitle }),
       setVolume: (volume) => set({ volume: Math.min(1, Math.max(0, volume)) }),
     }),
     {

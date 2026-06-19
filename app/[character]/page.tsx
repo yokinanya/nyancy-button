@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { PageTitleSync } from "@/components/page-title-sync";
 import { VoiceBoard } from "@/components/voice-board";
 import { characters, getCharacter } from "@/lib/button-data";
 import { getText } from "@/lib/i18n";
@@ -51,6 +52,7 @@ export default async function CharacterPage({
 
   return (
     <Suspense fallback={<div className="page-shell text-sm text-muted">正在加载按钮面板...</div>}>
+      <PageTitleSync title={character.name} />
       <VoiceBoard character={character} />
     </Suspense>
   );
